@@ -9,7 +9,7 @@ print(f"【黄历】{d} 农历{lu.getMonthInChinese()}月{lu.getDayInChinese()} 
 print(f"建除:{lu.getZhiXing()} 值神:{lu.getDayTianShen()}({lu.getDayTianShenType()}) 冲:{lu.getDayChongDesc()} 煞:{lu.getDaySha()} 旬空:{lu.getDayXunKong()} 节:{lu.getJieQi() or lu.getPrevJie().getName()+'后'}")
 print(f"宜:{j(lu.getDayYi())}\n忌:{j(lu.getDayJi())}\n吉神:{j(lu.getDayJiShen())} | 凶煞:{j(lu.getDayXiongSha())}")
 print("【时辰】(日本当地时间)")
-for t in lu.getTimes()[4:12]:  # 辰~亥
+for t in lu.getTimes()[4:13]:  # 辰~晚子(23:00-24:00)
     print(f"{t.getZhi()}时 {t.getMinHm()}-{t.getMaxHm()} {t.getGanZhi()} {t.getTianShen()}{t.getTianShenLuck()} 冲{t.getChongDesc()}")
 def toss():
     return {3: 3, 0: 4, 1: 1, 2: 2}[sum(secrets.randbelow(2) for _ in range(3))]

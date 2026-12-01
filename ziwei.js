@@ -15,7 +15,7 @@ function show(h, key, label) {
   }
   return lines.join('\n');
 }
-const SHI = ['早子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+const SHI = ['早子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥', '晚子'];
 console.log('【紫微】本命命宫:' + fmt(a.palace('命宫')) + ' 身宫:' + a.palaces.find(p => p.isBodyPalace).earthlyBranch);
 console.log(show(a.horoscope(date, +hour), 'daily', '流日'));
-for (let i = 4; i <= 11; i++) console.log(show(a.horoscope(date, i), 'hourly', `流时·${SHI[i]}时`));
+for (let i = 4; i <= 12; i++) console.log(show(a.horoscope(date, i), 'hourly', `流时·${SHI[i]}时`));
