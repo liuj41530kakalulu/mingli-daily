@@ -1,5 +1,5 @@
 """发布吉时打分（确定性规则，任何模型跑出来都一样）
-用法: python3 -I score.py YYYY-MM-DD 原局四支(如 申辰申巳) 时支 用神五行 喜神五行 < ziwei_scores.json
+用法: python3 -I score.py YYYY-MM-DD 原局四支(如 申辰申巳) 用神五行 喜神五行 < ziwei_scores.json
 规则（子平「用神为主、神煞为辅」）：
   1) 时柱天干、地支本气五行：用神 +2，喜神 +1，其余（忌神/闲神）-1
      例外：金生水生木的「杀印相生」——天干为用神水、地支为金时，地支不扣分（金去生水）
@@ -22,7 +22,7 @@ CANDIDATE = {"午": ("12:00–12:59", "11:00–11:59"), "未": ("13:00–14:30",
 
 d = datetime.date.fromisoformat(sys.argv[1])
 natal = list(sys.argv[2])          # 年 月 日 时 四支
-yong, xi = sys.argv[4], sys.argv[5]
+yong, xi = sys.argv[3], sys.argv[4]
 zw = json.load(sys.stdin)          # {"午": {"score":x,"note":...}, ...}
 lu = Solar.fromYmdHms(d.year, d.month, d.day, 12, 0, 0).getLunar()
 day_zhi, month_zhi = lu.getDayZhi(), lu.getMonthZhiExact()
