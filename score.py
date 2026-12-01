@@ -2,7 +2,9 @@
 用法: python3 -I score.py YYYY-MM-DD 原局四支(如 申辰申巳) 用神五行 喜神五行 < ziwei_scores.json
 规则（子平「用神为主、神煞为辅」）：
   1) 时柱天干、地支本气五行：用神 +2，喜神 +1，其余（忌神/闲神）-1
-     例外：金生水生木的「杀印相生」——天干为用神水、地支为金时，地支不扣分（金去生水）
+     例外1：金生水生木的「杀印相生」——天干为用神水、地支为金时，地支不扣分（金去生水）
+     例外2：发内容 = 输出 = 甲木的食伤（火）。火若有水护（同柱见水或合出水局）为「伤官佩印」，
+            该火不扣分反 +0.5；无水护的火视为泄身，照旧 -1
   2) 时支与原局四支 + 流日支 + 流月支：三合/半合成用神局 +2、喜神局 +1、忌神局 -1；
      六合化用神 +1、化忌神 -1
   3) 时支冲原局：冲日支/年支 -2，冲月支/时支 -1
@@ -36,12 +38,21 @@ for t in lu.getTimes()[4:13]:
     if zhi not in CANDIDATE:
         continue
     s, why = 0.0, []
-    g = wx_score(WX[gan]); s += g; why.append(f"干{gan}{WX[gan]}{g:+g}")
+    others = natal + [day_zhi, month_zhi]
+    shui_ju = any(zhi in trio and w == "水" and any(o in trio and o != zhi for o in others) for trio, w in SANHE)
+    has_water = WX[gan] == "水" or WX[zhi] == "水" or shui_ju
+    def elem(label, ch):
+        w = WX[ch]
+        if w == "火" and has_water:
+            return 0.5, f"{label}{ch}火=食伤(输出)有水护,伤官佩印+0.5"
+        if w == "火":
+            return -1, f"{label}{ch}火=食伤无水护,泄身-1"
+        v = wx_score(w); return v, f"{label}{ch}{w}{v:+g}"
+    g, n = elem("干", gan); s += g; why.append(n)
     if WX[gan] == yong and WX[zhi] == "金":
         why.append(f"支{zhi}金生{yong}(杀印相生)+0")
     else:
-        z = wx_score(WX[zhi]); s += z; why.append(f"支{zhi}{WX[zhi]}{z:+g}")
-    others = natal + [day_zhi, month_zhi]
+        z, n = elem("支", zhi); s += z; why.append(n)
     for trio, w in SANHE:
         if zhi in trio and any(o in trio and o != zhi for o in others):
             v = 2 if w == yong else 1 if w == xi else -1
