@@ -18,7 +18,7 @@ function show(h, key, label) {
 const SHI = ['早子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥', '晚子'];
 if (mode === '--json') {
   const W = { 禄: 1, 权: 0.5, 科: 0.5, 忌: -1 }, out = {};
-  for (const [zhi, idx] of [['午', 6], ['未', 7], ['亥', 11], ['子', 12]]) {
+  for (const [zhi, idx] of [['午', 6], ['未', 7], ['酉', 9], ['亥', 11], ['子', 12]]) {
     const s = a.horoscope(date, idx).hourly; let sc = 0; const note = [];
     ['禄', '权', '科', '忌'].forEach((k, i) => {
       const star = s.mutagen[i];
