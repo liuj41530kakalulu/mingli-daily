@@ -73,8 +73,8 @@ for t in lu.getTimes()[4:13]:
     rows.append((s, zhi, t.getGanZhi(), why))
 
 rows.sort(key=lambda r: -r[0])
-print("【发布吉时打分】（〔抖音〕亥时、〔小红书〕酉时为固定时段；其余为高峰备选，分高者在前）")
+print("【发布吉时打分】（〔抖音〕晚子时、〔小红书〕酉时为固定时段；其余为高峰备选，分高者在前）")
 for s, zhi, gz, why in rows:
     jp, bj = CANDIDATE[zhi]
-    tag = {"亥": "〔抖音〕", "酉": "〔小红书〕"}.get(zhi, "")
+    tag = {"子": "〔抖音〕", "酉": "〔小红书〕"}.get(zhi, "")
     print(f"{tag}{gz}时 日本{jp}（北京{bj}） 总分{s:+.1f} | " + "；".join(why))
